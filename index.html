@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saranya K - Premium Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0815;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(147, 112, 219, 0.5), 
+                             0 0 40px rgba(147, 112, 219, 0.3);
+            }
+            50% { 
+                text-shadow: 0 0 30px rgba(147, 112, 219, 0.8), 
+                             0 0 60px rgba(147, 112, 219, 0.5);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            z-index: 10;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(147, 112, 219, 0.3), transparent);
+            top: 10%;
+            left: 10%;
+            filter: blur(40px);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 0, 127, 0.2), transparent);
+            bottom: 20%;
+            right: 10%;
+            filter: blur(40px);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #9370db, #ff0080, #9370db);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+            letter-spacing: -1px;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #a0a0ff;
+            margin-bottom: 1.5rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 3rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            font-size: 1rem;
+            border: 2px solid;
+            background: rgba(147, 112, 219, 0.1);
+            color: #9370db;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: rgba(147, 112, 219, 0.3);
+            box-shadow: 0 0 20px rgba(147, 112, 219, 0.6);
+        }
+
+        .btn-primary {
+            border-color: #9370db;
+        }
+
+        .btn-secondary {
+            border-color: #ff0080;
+            color: #ff0080;
+            background: rgba(255, 0, 127, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 0, 127, 0.3);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 2s ease-in-out infinite;
+            font-size: 2rem;
+            color: #a0a0ff;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, #9370db, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, #0f0c29, #1a1633);
+        }
+
+        .about-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(147, 112, 219, 0.5);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .strength-item {
+            padding: 1.5rem;
+            background: rgba(147, 112, 219, 0.15);
+            border: 1px solid rgba(147, 112, 219, 0.4);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .strength-item span:first-child {
+            font-size: 1.5rem;
+            color: #9370db;
+        }
+
+        .strength-item span:last-child {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Education Section */
+        .education {
+            background: linear-gradient(180deg, #1a1633, #0f0c29);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #9370db, #ff0080);
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: -37px;
+            top: 6px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9370db, #ff0080);
+            border: 3px solid #0f0c29;
+            box-shadow: 0 0 20px rgba(147, 112, 219, 0.8);
+        }
+
+        .timeline-card {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(147, 112, 219, 0.5);
+            border-radius: 12px;
+            backdrop-filter: blur(20px);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .timeline-card-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timeline-card h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .timeline-card p {
+            color: #888;
+            margin: 0;
+        }
+
+        .timeline-percentage {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #9370db;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: linear-gradient(180deg, #0f0c29, #1a1633);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(147, 112, 219, 0.5);
+            border-radius: 12px;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(255, 0, 127, 0.8);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.5);
+        }
+
+        .skill-card h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .skill-card p {
+            color: #888;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Certifications Section */
+        .certifications {
+            background: linear-gradient(180deg, #1a1633, #0f0c29);
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(147, 112, 219, 0.5);
+            border-radius: 12px;
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .cert-card:hover {
+            border-color: rgba(0, 212, 255, 0.8);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .cert-card span:first-child {
+            font-size: 2rem;
+        }
+
+        .cert-card p {
+            margin: 0;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Internship Section */
+        .internship {
+            background: linear-gradient(180deg, #0f0c29, #1a1633);
+        }
+
+        .internship-card {
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 0, 127, 0.6);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .internship-card:hover {
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.6);
+        }
+
+        .internship-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 0, 127, 0.2), transparent);
+            filter: blur(40px);
+        }
+
+        .internship-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .internship-card h3 {
+            font-size: 2rem;
+            color: #fff;
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+
+        .internship-card .duration {
+            font-size: 1rem;
+            color: #ff0080;
+            margin: 0 0 1.5rem 0;
+            font-weight: 600;
+        }
+
+        .internship-card p {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* Leadership Section */
+        .leadership {
+            background: linear-gradient(180deg, #1a1633, #0f0c29);
+        }
+
+        .leadership-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(0, 212, 255, 0.5);
+            border-radius: 12px;
+            backdrop-filter: blur(20px);
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .leadership-card span:first-child {
+            font-size: 3rem;
+        }
+
+        .leadership-card h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .leadership-card p {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, #0f0c29, #1a1633);
+        }
+
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact .section-title {
+            text-align: center;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(147, 112, 219, 0.4);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #666;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(147, 112, 219, 0.8);
+            box-shadow: 0 0 20px rgba(147, 112, 219, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #9370db, #ff0080);
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(147, 112, 219, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-icons a {
+            font-size: 1.5rem;
+            color: #9370db;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-icons a:hover {
+            color: #ff0080;
+            text-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2.5rem 2rem;
+            background: #0a0815;
+            border-top: 1.5px solid rgba(147, 112, 219, 0.4);
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        footer p {
+            color: #888;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .timeline-card-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .leadership-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .internship-card {
+                text-align: center;
+            }
+        }
+
+        /* Particle Canvas */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body > div {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>SARANYA K</h1>
+                <div class="subtitle">Aspiring Business Professional | Data Enthusiast</div>
+                <p class="description">Driven to build a strong career with passion and dedication</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary">Explore Portfolio</button>
+                    <button class="btn btn-secondary">Contact Me</button>
+                </div>
+                <div class="scroll-indicator">↓</div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-card">
+                    <p class="about-text">
+                        Seeking an entry-level position in a professional environment where I can apply my business knowledge and technical skills effectively.
+                    </p>
+                    <div class="strengths-grid">
+                        <div class="strength-item">
+                            <span>✓</span>
+                            <span>Quick Learner</span>
+                        </div>
+                        <div class="strength-item">
+                            <span>✓</span>
+                            <span>Leadership</span>
+                        </div>
+                        <div class="strength-item">
+                            <span>✓</span>
+                            <span>Time Management</span>
+                        </div>
+                        <div class="strength-item">
+                            <span>✓</span>
+                            <span>Hard Worker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="education">
+            <div class="container">
+                <h2 class="section-title">Education</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-content">
+                                <div>
+                                    <h3>BCom-CA</h3>
+                                    <p>2023–2026</p>
+                                </div>
+                                <div class="timeline-percentage">71%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-content">
+                                <div>
+                                    <h3>HSC</h3>
+                                    <p>2022–2023</p>
+                                </div>
+                                <div class="timeline-percentage">75%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-content">
+                                <div>
+                                    <h3>SSLC</h3>
+                                    <p>2020–2021</p>
+                                </div>
+                                <div class="timeline-percentage">PASS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>Tableau</h3>
+                        <p>Data Visualization</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>MS Excel</h3>
+                        <p>Productivity</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>MS Word & PowerPoint</h3>
+                        <p>Productivity</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Tally Prime</h3>
+                        <p>Accounting</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>JavaScript</h3>
+                        <p>Programming</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Python</h3>
+                        <p>Programming</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section class="certifications">
+            <div class="container">
+                <h2 class="section-title">Certifications</h2>
+                <div class="certs-grid">
+                    <div class="cert-card">
+                        <span>🏆</span>
+                        <p>NPTEL – Business Fundamentals for Entrepreneurs</p>
+                    </div>
+                    <div class="cert-card">
+                        <span>🏆</span>
+                        <p>NPTEL – Soft Skill Management</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internship Section -->
+        <section class="internship">
+            <div class="container">
+                <h2 class="section-title">Internship Experience</h2>
+                <div class="internship-card">
+                    <div class="internship-content">
+                        <h3>Remmy Textiles</h3>
+                        <p class="duration">Duration: 30 Days</p>
+                        <p>Worked across multiple departments gaining real-time industry exposure and teamwork experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section class="leadership">
+            <div class="container">
+                <h2 class="section-title">Leadership</h2>
+                <div class="leadership-card">
+                    <span>👑</span>
+                    <div>
+                        <h3>Beautician Club Coordinator</h3>
+                        <p>Led and organized club activities, enhancing leadership and communication skills.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact">
+            <div class="contact-container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div style="padding: 2.5rem; background: rgba(255, 255, 255, 0.05); border: 1.5px solid rgba(147, 112, 219, 0.5); border-radius: 16px; backdrop-filter: blur(20px);">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                            <input type="email" id="email" placeholder="Your Email" required>
+                            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                    <div class="contact-icons">
+                        <a href="tel:+919360095392" title="Call">📱</a>
+                        <a href="mailto:saranyakanagaraj7899@gmail.com" title="Email">✉️</a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn">💼</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Saranya K | Designed with creativity & modern web technologies</p>
+        </footer>
+    </main>
+
+    <script>
+        // Particle Animation
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(147, 112, 219, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particles = [];
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                alert(`Thank you ${name}! Your message has been sent. I'll get back to you soon at ${email}`);
+                this.reset();
+            }
+        });
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add scroll animation triggers
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
